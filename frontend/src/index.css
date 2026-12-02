@@ -1,0 +1,65 @@
+:root {
+  --tinta-profunda: #0A0B0E;
+  --fondo: #0E0F13;
+  --superficie: #171922;
+  --superficie-alta: #1F222D;
+  --borde: #272B37;
+  --texto: #E8E9ED;
+  --texto-atenuado: #AEB2BE;
+  --seccion-clara: #F2F2F6;
+
+  --acento: #6E56F0;
+  --alerta: #FF5C46;
+  --ok: #31D0A0;
+  --acento-texto: color-mix(in srgb, var(--acento) 60%, var(--seccion-clara));
+  --acento-suave: color-mix(in srgb, var(--acento) 10%, transparent);
+  --acento-contra: var(--seccion-clara);
+
+  --text: var(--texto-atenuado);
+  --text-h: var(--texto);
+  --bg: var(--fondo);
+  --border: var(--borde);
+  --code-bg: var(--superficie-alta);
+  --accent: var(--acento);
+  --accent-bg: var(--acento-suave);
+  --accent-border: color-mix(in srgb, var(--acento) 50%, transparent);
+  --social-bg: var(--superficie);
+  --shadow: 0 10px 15px -3px rgb(0 0 0 / 20%);
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: var(--sans);
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+

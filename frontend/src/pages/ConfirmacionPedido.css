@@ -1,0 +1,157 @@
+.confirmacion-dialog .p-dialog-header {
+    border-bottom: 1px solid var(--borde);
+    background: var(--superficie);
+    color: var(--texto);
+    padding: 20px 22px 16px;
+}
+
+.confirmacion-dialog .p-dialog-title {
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.confirmacion-dialog .p-dialog-content {
+    background: var(--superficie);
+    color: var(--texto);
+    padding: 18px 22px 8px;
+}
+
+.confirmacion-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.confirmacion-intro {
+    margin: 0;
+    color: var(--texto-atenuado);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.confirmacion-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.confirmacion-campo label {
+    color: var(--texto);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.confirmacion-campo .p-inputtext {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    background: var(--fondo);
+    color: var(--texto);
+    padding: 0 12px;
+    font-size: 12px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.confirmacion-campo .p-inputtext::placeholder {
+    color: var(--texto-atenuado);
+    opacity: 0.7;
+}
+
+.confirmacion-campo .p-inputtext:enabled:focus {
+    border-color: var(--acento);
+    box-shadow: 0 0 0 3px var(--acento-suave);
+}
+
+.confirmacion-campo .p-inputtext[aria-invalid='true'] {
+    border-color: var(--alerta);
+}
+
+.confirmacion-error {
+    color: var(--alerta);
+    font-size: 10px;
+}
+
+.confirmacion-productos {
+    display: flex;
+    max-height: 190px;
+    flex-direction: column;
+    gap: 11px;
+    overflow-y: auto;
+    margin: 0;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+    padding: 15px 0;
+    list-style: none;
+}
+
+.confirmacion-productos li,
+.confirmacion-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.confirmacion-productos li {
+    color: var(--texto-atenuado);
+    font-size: 11px;
+}
+
+.confirmacion-productos li strong {
+    flex: 0 0 auto;
+    color: var(--texto);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.confirmacion-total {
+    margin: -5px 0 12px;
+    color: var(--texto);
+    font-size: 12px;
+}
+
+.confirmacion-total strong {
+    color: var(--acento-texto);
+    font-family: var(--mono);
+    font-size: 17px;
+}
+
+.confirmacion-dialog .p-dialog-footer {
+    border-top: 1px solid var(--borde);
+    background: var(--superficie);
+    padding: 14px 22px 18px;
+}
+
+.confirmacion-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.confirmacion-dialog-footer .p-button {
+    min-height: 38px;
+    border-radius: 6px;
+    padding: 0 13px;
+    font-size: 11px;
+}
+
+.confirmacion-dialog-footer .p-button .p-button-label {
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .confirmacion-dialog .p-dialog-header {
+        padding: 17px 17px 14px;
+    }
+
+    .confirmacion-dialog .p-dialog-content {
+        padding: 16px 17px 6px;
+    }
+
+    .confirmacion-dialog .p-dialog-footer {
+        padding: 12px 17px 16px;
+    }
+}
