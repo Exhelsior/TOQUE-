@@ -39,10 +39,18 @@ function SeguimientoPedido() {
     const [pedidos, setPedidos] = useState(() => state?.pedidos || (state?.pedido ? [state.pedido] : []))
     const [cancelarId, setCancelarId] = useState(null)
     const [pagarId, setPagarId] = useState(null)
+    const [finalizarVisible, setFinalizarVisible] = useState(false)
     const pedidoParaCancelar = pedidos.find((pedido) => pedido.id === cancelarId)
     const pedidoParaPagar = pedidos.find((pedido) => pedido.id === pagarId)
     const puedeAgregarPedido = pedidos.some((pedido) => !pedido.pagado && !pedido.cancelado)
     const irAlMenu = () => navigate('/pedidos', { state: { pedidos } })
+    const finalizarSalida = () => {
+        setPedidos([])
+        setFinalizarVisible(false)
+        sessionStorage.removeItem('pedidos')
+        window.history.replaceState({}, '', '/')
+        window.location.replace('/')
+    }
 
     if (!pedidos.length) {
         return (
@@ -71,15 +79,25 @@ function SeguimientoPedido() {
                     <span>toque</span>
                 </Link>
                 <div className="pedidos-topbar-note"><span /> PEDIDO EN MESA</div>
-                {puedeAgregarPedido && (
+                <div className="seguimiento-topbar-actions">
+                    {puedeAgregarPedido && (
+                        <Button
+                            className="seguimiento-volver"
+                            label="Hacer otro pedido"
+                            icon="pi pi-plus"
+                            text
+                            onClick={irAlMenu}
+                        />
+                    )}
                     <Button
-                        className="seguimiento-volver"
-                        label="Hacer otro pedido"
-                        icon="pi pi-plus"
-                        text
-                        onClick={irAlMenu}
+                        className="seguimiento-finalizar"
+                        label="Terminar y salir"
+                        icon="pi pi-sign-out"
+                        outlined
+                        type="button"
+                        onClick={() => setFinalizarVisible(true)}
                     />
-                )}
+                </div>
             </header>
 
             <div className="seguimiento-layout">
@@ -134,6 +152,9 @@ function SeguimientoPedido() {
                                     <div>
                                         <span className="seguimiento-card-kicker">PEDIDO {String(index + 1).padStart(2, '0')}</span>
                                         <h2>#{pedido.id}</h2>
+                                        <p className="seguimiento-nombre">
+                                            Pedido realizado por <strong>{pedido.nombre || 'Nombre no disponible'}</strong>
+                                        </p>
                                     </div>
                                     <Tag
                                         className="seguimiento-status"
@@ -278,6 +299,29 @@ function SeguimientoPedido() {
                         {formatoPrecio.format(pedidoParaPagar?.total || 0)} directamente con el equipo del restaurante.
                     </p>
                 </div>
+            </Dialog>
+
+            <Dialog
+                header="¿Terminar la atención?"
+                visible={finalizarVisible}
+                onHide={() => setFinalizarVisible(false)}
+                modal
+                className="seguimiento-dialog"
+                style={{ width: 'min(430px, 92vw)' }}
+                footer={
+                    <div className="seguimiento-dialog-footer">
+                        <Button label="Seguir aquí" outlined onClick={() => setFinalizarVisible(false)} />
+                        <Button
+                            label="Sí, terminar y salir"
+                            severity="danger"
+                            icon="pi pi-sign-out"
+                            type="button"
+                            onClick={finalizarSalida}
+                        />
+                    </div>
+                }
+            >
+                <p>Se borrarán los datos de los pedidos de esta sesión antes de salir.</p>
             </Dialog>
         </main>
     )

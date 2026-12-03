@@ -20,6 +20,27 @@
   color: var(--acento-texto);
 }
 
+.seguimiento-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.seguimiento-finalizar.p-button {
+  min-height: 40px;
+  border-color: color-mix(in srgb, var(--alerta) 38%, transparent);
+  border-radius: 7px;
+  color: var(--alerta);
+  padding: 0 12px;
+  font-size: 10px;
+}
+
+.seguimiento-finalizar.p-button:hover {
+  border-color: var(--alerta);
+  background: color-mix(in srgb, var(--alerta) 8%, transparent);
+  color: var(--alerta);
+}
+
 .seguimiento-layout {
   max-width: 1240px;
   margin: 0 auto;
@@ -56,6 +77,17 @@
   font-family: var(--mono);
   font-size: 15px;
   font-weight: 600;
+}
+
+.seguimiento-nombre {
+  margin: 7px 0 0;
+  color: var(--texto-atenuado);
+  font-size: 11px;
+}
+
+.seguimiento-nombre strong {
+  color: var(--texto);
+  font-weight: 700;
 }
 
 .seguimiento-order-layout {
