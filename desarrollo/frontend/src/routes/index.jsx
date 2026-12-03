@@ -3,6 +3,7 @@ import App from '../App'
 import Landing from '../pages/Landing'
 import Login from '../pages/Login'
 import Pedidos from '../pages/Pedidos'
+import SeguimientoPedido from '../pages/SeguimientoPedido'
 
 export const router = createBrowserRouter([
   {
@@ -11,6 +12,7 @@ export const router = createBrowserRouter([
       { path: '/', element: <Landing /> },
       { path: '/login', element: <Login /> },
       { path: '/pedidos', element: <Pedidos /> },
+      { path: '/pedido', element: <SeguimientoPedido /> },
       { path: '*', element: <h2>Página no encontrada</h2> },
     ],
   },

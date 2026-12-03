@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Button } from 'primereact/button'
 import { InputText } from 'primereact/inputtext'
 import { Tag } from 'primereact/tag'
@@ -71,6 +72,9 @@ const formatoPrecio = new Intl.NumberFormat('es-CO', {
 
 
 function Pedidos() {
+    const navigate = useNavigate()
+    const { state } = useLocation()
+    const pedidosPrevios = state?.pedidos || []
     const [confirmacionVisible, setConfirmacionVisible] = useState(false)
     const [carrito, setCarrito] = useState({})
     const [categoriaActiva, setCategoriaActiva] = useState('Todos')
@@ -114,8 +118,22 @@ function Pedidos() {
     }
 
     const enviarPedido = (nombre) => {
+        const ultimoId = pedidosPrevios.reduce(
+            (maximo, pedido) => Math.max(maximo, Number(pedido.id) || 0),
+            0,
+        )
+        const pedido = {
+            id: String(ultimoId + 1).padStart(4, '0'),
+            nombre,
+            productos: productosParaConfirmar,
+            total,
+            pagado: false,
+            cancelado: false,
+        }
+
         setConfirmacionVisible(false)
-        setAviso(`Gracias, ${nombre}. No se envió el pedido: todavía no hay un servicio de pedidos conectado.`)
+        setCarrito({})
+        navigate('/pedido', { state: { pedidos: [...pedidosPrevios, pedido] } })
     }
 
     return (
