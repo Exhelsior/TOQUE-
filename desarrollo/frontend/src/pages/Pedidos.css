@@ -62,6 +62,26 @@
   box-shadow: 0 0 10px color-mix(in srgb, var(--ok) 55%, transparent);
 }
 
+.pedidos-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pedidos-help-button.p-button {
+  min-height: 40px;
+  gap: 8px;
+  border-color: color-mix(in srgb, var(--acento) 45%, var(--borde));
+  border-radius: 999px;
+  color: var(--acento-texto);
+  padding: 0 13px;
+  font-size: 12px;
+}
+
+.pedidos-help-button.p-button .p-button-icon {
+  font-size: 12px;
+}
+
 .pedidos-cart-link {
   display: inline-flex;
   min-height: 40px;
@@ -825,6 +845,16 @@
   .pedidos-cart-link {
     min-height: 36px;
     font-size: 11px;
+  }
+
+  .pedidos-help-button.p-button {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+
+  .pedidos-help-button.p-button .p-button-label {
+    display: none;
   }
 
   .pedidos-layout {

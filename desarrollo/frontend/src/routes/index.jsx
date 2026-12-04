@@ -5,6 +5,8 @@ import Login from '../pages/Login'
 import Pedidos from '../pages/Pedidos'
 import SeguimientoPedido from '../pages/SeguimientoPedido'
 import Admin from '../pages/Admin'
+import Cocina from '../pages/Cocina'
+import Mesas from '../pages/Mesas'
 
 export const router = createBrowserRouter([
   {
@@ -14,6 +16,8 @@ export const router = createBrowserRouter([
       { path: '/login', element: <Login /> },
       { path: '/pedidos', element: <Pedidos /> },
       { path: '/pedido', element: <SeguimientoPedido /> },
+      { path: '/cocina', element: <Cocina /> },
+      { path: '/mesas', element: <Mesas /> },
       { path: '/admin', element: <Admin /> },
       { path: '*', element: <h2>Página no encontrada</h2> },
     ],

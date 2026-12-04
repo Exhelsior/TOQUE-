@@ -1,0 +1,515 @@
+.mesas-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--acento) 9%, transparent), transparent 34%),
+    var(--fondo);
+  color: var(--texto);
+}
+
+.mesas-topbar {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--borde);
+  background: color-mix(in srgb, var(--tinta-profunda) 94%, transparent);
+  padding: 0 clamp(22px, 5vw, 72px);
+  backdrop-filter: blur(14px);
+}
+
+.mesas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.mesas-brand-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 2px solid var(--texto);
+  border-radius: 50%;
+  color: var(--acento-texto);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.p-tag-value {
+  line-height: 2.5;
+  font-size: 10px;
+}
+
+.mesas-topbar-note,
+.mesas-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--texto-atenuado);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.mesas-topbar-note > span,
+.mesas-live > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ok) 55%, transparent);
+}
+
+.mesas-content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 54px clamp(22px, 5vw, 72px) 80px;
+}
+
+.mesas-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.mesas-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--acento-texto);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.17em;
+}
+
+.mesas-eyebrow > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acento);
+}
+
+.mesas-heading h1 {
+  margin: 0;
+  color: var(--texto);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 720;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+}
+
+.mesas-heading h1 em {
+  color: var(--acento-texto);
+  font-style: normal;
+}
+
+.mesas-heading > div:first-child > p:last-child {
+  margin: 14px 0 0;
+  color: var(--texto-atenuado);
+  font-size: 13px;
+}
+
+.mesas-summary {
+  display: grid;
+  min-width: 150px;
+  gap: 2px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--superficie) 88%, transparent);
+  padding: 13px 17px;
+  text-align: right;
+}
+
+.mesas-summary strong {
+  color: var(--acento-texto);
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+.mesas-summary span {
+  color: var(--texto-atenuado);
+  font-size: 10px;
+}
+
+.mesas-filters {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.mesas-filter-field {
+  display: grid;
+  width: min(250px, 100%);
+  gap: 7px;
+  color: var(--texto-atenuado);
+  font-size: 10px;
+}
+
+.mesas-filter-field > span {
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mesas-filter-field .p-dropdown {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--superficie);
+  cursor: pointer;
+}
+
+.mesas-filter-field .p-dropdown:not(.p-disabled):hover {
+  border-color: color-mix(in srgb, var(--acento) 55%, var(--borde));
+}
+
+.mesas-filter-field .p-dropdown.p-focus {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 2px var(--acento-suave);
+}
+
+.mesas-filter-field .p-dropdown .p-dropdown-label {
+  display: flex;
+  align-items: center;
+  color: var(--texto);
+  font-size: 11px;
+  padding: 0 12px;
+}
+
+.mesas-filter-field .p-dropdown .p-dropdown-trigger {
+  width: 38px;
+  color: var(--texto-atenuado);
+}
+
+.mesas-filter-loading {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  padding: 0 12px;
+  font-size: 11px;
+}
+
+.mesas-clear-filters.p-button {
+  min-height: 42px;
+  gap: 6px;
+  color: var(--acento-texto);
+  font-size: 10px;
+}
+
+.mesas-filter-results {
+  margin-left: auto;
+  padding-bottom: 12px;
+  color: var(--texto-atenuado);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.mesas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mesas-empty {
+  display: grid;
+  min-height: 190px;
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  border: 1px dashed var(--borde);
+  border-radius: 14px;
+  color: var(--texto-atenuado);
+  text-align: center;
+}
+
+.mesas-empty > i {
+  color: var(--acento-texto);
+  font-size: 21px;
+}
+
+.mesas-empty > strong {
+  color: var(--texto);
+  font-size: 12px;
+}
+
+.mesas-empty > span {
+  font-size: 10px;
+}
+
+.mesa-card {
+  min-width: 0;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--superficie) 88%, transparent);
+  padding: 18px;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.mesa-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--acento) 48%, var(--borde));
+}
+
+.mesa-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.mesa-card-number {
+  display: flex;
+  width: 58px;
+  height: 58px;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  border: 1px solid color-mix(in srgb, var(--acento) 32%, var(--borde));
+  border-radius: 13px;
+  background: var(--acento-suave);
+  text-align: center;
+}
+
+.mesa-card-number span {
+  color: var(--texto-atenuado);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.mesa-card-number strong {
+  color: var(--acento-texto);
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.mesa-status-tag.p-tag {
+  max-width: calc(100% - 70px);
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 650;
+  white-space: normal;
+}
+
+.mesa-card-order {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.mesa-card-label {
+  display: block;
+  color: var(--texto-atenuado);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.mesa-card-order > strong {
+  color: var(--texto);
+  font-size: 20px;
+}
+
+.mesa-card-customer {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border-radius: 11px;
+  background: var(--tinta-profunda);
+  padding: 11px;
+}
+
+.mesa-card-customer > .pi-user {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--superficie-alta);
+  color: var(--acento-texto);
+  font-size: 12px;
+}
+
+.mesa-card-customer > div:nth-child(2) {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.mesa-card-customer > div:nth-child(2) strong {
+  overflow: hidden;
+  color: var(--texto);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mesa-card-time {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  color: var(--texto-atenuado);
+  font-size: 10px;
+}
+
+.mesa-card-time > .pi {
+  color: var(--acento-texto);
+  font-size: 10px;
+}
+
+.mesa-card-payment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 15px;
+}
+
+.mesa-card-payment > div {
+  display: grid;
+  gap: 5px;
+}
+
+.mesa-card-payment > div > strong {
+  color: var(--texto);
+  font-size: 11px;
+}
+
+.mesa-card-payment > div > strong > i {
+  margin-right: 4px;
+  color: var(--acento-texto);
+  font-size: 10px;
+}
+
+.mesa-payment-status {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, #F0AF52 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #F0AF52 10%, transparent);
+  color: #F0AF52;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.mesa-payment-status.is-paid {
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+  color: var(--ok);
+}
+
+@media (max-width: 1020px) {
+  .mesas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .mesas-topbar {
+    height: 64px;
+    padding: 0 18px;
+  }
+
+  .mesas-topbar-note,
+  .mesas-live {
+    font-size: 8px;
+  }
+
+  .mesas-content {
+    padding: 36px 18px 56px;
+  }
+
+  .mesas-heading {
+    align-items: flex-start;
+    margin-bottom: 26px;
+  }
+
+  .mesas-heading > div:first-child > p:last-child {
+    max-width: 350px;
+  }
+
+  .mesas-summary {
+    min-width: 110px;
+    padding: 10px 12px;
+  }
+
+  .mesas-summary strong {
+    font-size: 21px;
+  }
+
+  .mesas-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mesas-filters {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mesas-filter-field {
+    width: 100%;
+  }
+
+  .mesas-clear-filters.p-button {
+    align-self: flex-start;
+  }
+
+  .mesas-filter-results {
+    margin-left: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  .mesas-heading {
+    display: grid;
+  }
+
+  .mesas-summary {
+    width: fit-content;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .mesas-topbar-note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesa-card {
+    transition: none;
+  }
+
+  .mesa-card:hover {
+    transform: none;
+  }
+}

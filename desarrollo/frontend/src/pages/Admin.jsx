@@ -1,6 +1,5 @@
-import { lazy, Suspense, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { Button } from 'primereact/button'
-import { CascadeSelect } from 'primereact/cascadeselect';
 import { Dialog } from 'primereact/dialog'
 import { InputText } from 'primereact/inputtext'
 import { useNavigate } from 'react-router-dom'
@@ -9,7 +8,6 @@ import './Admin.css'
 const Dropdown = lazy(() => import('primereact/dropdown').then((modulo) => ({ default: modulo.Dropdown })))
 const FileUpload = lazy(() => import('primereact/fileupload').then((modulo) => ({ default: modulo.FileUpload })))
 const InputNumber = lazy(() => import('primereact/inputnumber').then((modulo) => ({ default: modulo.InputNumber })))
-const Menu = lazy(() => import('primereact/menu').then((modulo) => ({ default: modulo.Menu })))
 
 
 
@@ -28,13 +26,16 @@ const opcionesFiltroEstado = [
   { label: 'Inactivos / por reponer', value: 'inactivos' },
 ]
 
+const opcionesRolUsuario = ['Administradora', 'Mesero', 'Barista', 'Cajera', 'Cocina']
+  .map((rol) => ({ label: rol, value: rol }))
+
 const datosEjemplo = {
   dashboard: {
     metricas: [
-      { titulo: 'Ventas del día', valor: '$ 486.000', detalle: '18 pedidos' },
-      { titulo: 'Pedidos activos', valor: '3', detalle: '2 en preparación' },
-      { titulo: 'Mesas ocupadas', valor: '5 / 12', detalle: '42% de ocupación' },
-      { titulo: 'Productos', valor: '24', detalle: '3 categorías' },
+      { titulo: 'Ventas del día', valor: '$486.000', detalle: '18 pedidos', indicador: '+12,4%', icono: 'pi pi-wallet', estado: 'positivo' },
+      { titulo: 'Pedidos de hoy', valor: '18', detalle: 'Promedio de $27.000', indicador: '+8,2%', icono: 'pi pi-sync', estado: 'positivo' },
+      { titulo: 'Pedidos abiertos', valor: '3', detalle: '2 en preparación', indicador: 'En vivo', icono: 'pi pi-bolt', estado: 'informativo' },
+      { titulo: 'Mesas ocupadas', valor: '5 / 12', detalle: '42% de ocupación', indicador: '42%', icono: 'pi pi-table', estado: 'positivo' },
     ],
     columnas: [
       { key: 'pedido', label: 'Pedido' },
@@ -54,13 +55,18 @@ const datosEjemplo = {
       { key: 'nombre', label: 'Nombre' },
       { key: 'correo', label: 'Correo electrónico' },
       { key: 'rol', label: 'Rol' },
+      { key: 'ultimoAcceso', label: 'Último acceso' },
       { key: 'estado', label: 'Estado' },
     ],
     filas: [
-      { id: 'u-1', nombre: 'Camila Torres', correo: 'camila@toque.co', rol: 'Administradora', estado: 'Activo' },
-      { id: 'u-2', nombre: 'Diego Martínez', correo: 'diego@toque.co', rol: 'Barista', estado: 'Activo' },
-      { id: 'u-3', nombre: 'Sofía Ramírez', correo: 'sofia@toque.co', rol: 'Cajera', estado: 'Activo' },
-      { id: 'u-4', nombre: 'Juan López', correo: 'juan@toque.co', rol: 'Cocina', estado: 'Invitado' },
+      { id: 'u-1', nombre: 'Camila Torres', correo: 'camila@toque.co', rol: 'Administradora', ultimoAcceso: '12:41 p. m.', estado: 'Activo' },
+      { id: 'u-2', nombre: 'Diego Martínez', correo: 'diego@toque.co', rol: 'Barista', ultimoAcceso: '12:35 p. m.', estado: 'Activo' },
+      { id: 'u-5', nombre: 'Valentina Rojas', correo: 'valentina@toque.co', rol: 'Mesero', ultimoAcceso: '12:32 p. m.', estado: 'Activo' },
+      { id: 'u-6', nombre: 'Mateo Castro', correo: 'mateo@toque.co', rol: 'Mesero', ultimoAcceso: '12:12 p. m.', estado: 'Activo' },
+      { id: 'u-3', nombre: 'Sofía Ramírez', correo: 'sofia@toque.co', rol: 'Cajera', ultimoAcceso: '11:58 a. m.', estado: 'Activo' },
+      { id: 'u-7', nombre: 'Natalia Herrera', correo: 'natalia@toque.co', rol: 'Barista', ultimoAcceso: '10:47 a. m.', estado: 'Activo' },
+      { id: 'u-8', nombre: 'Samuel Vargas', correo: 'samuel@toque.co', rol: 'Cocina', ultimoAcceso: '9:16 a. m.', estado: 'Inactivo' },
+      { id: 'u-4', nombre: 'Juan López', correo: 'juan@toque.co', rol: 'Cocina', ultimoAcceso: 'Sin registro', estado: 'Invitado' },
     ],
   },
   mesas: {
@@ -122,6 +128,27 @@ const datosEjemplo = {
   },
 }
 
+const segmentosVentas = [
+  { key: 'salon', label: 'Salón' },
+  { key: 'domicilio', label: 'Domicilio' },
+  { key: 'llevar', label: 'Para llevar' },
+]
+
+const ventasMensuales = [
+  { mes: 'Ene', salon: 45, domicilio: 30, llevar: 20 },
+  { mes: 'Feb', salon: 100, domicilio: 85, llevar: 50 },
+  { mes: 'Mar', salon: 150, domicilio: 25, llevar: 25 },
+  { mes: 'Abr', salon: 40, domicilio: 75, llevar: 78 },
+  { mes: 'May', salon: 160, domicilio: 60, llevar: 15 },
+  { mes: 'Jun', salon: 80, domicilio: 70, llevar: 40 },
+  { mes: 'Jul', salon: 120, domicilio: 80, llevar: 70 },
+  { mes: 'Ago', salon: 140, domicilio: 85, llevar: 80 },
+  { mes: 'Sep', salon: 170, domicilio: 50, llevar: 50 },
+  { mes: 'Oct', salon: 50, domicilio: 85, llevar: 100 },
+  { mes: 'Nov', salon: 120, domicilio: 75, llevar: 80 },
+  { mes: 'Dic', salon: 60, domicilio: 45, llevar: 40 },
+]
+
 const camposCrud = {
   usuarios: [
     { key: 'nombre', label: 'Nombre completo' },
@@ -154,6 +181,8 @@ const camposCrud = {
     { key: 'estado', label: 'Estado' },
   ],
 }
+
+const campoPasswordUsuario = { key: 'password', label: 'Contraseña', type: 'password' }
 
 const PAGE_SIZE = 5
 
@@ -292,7 +321,6 @@ function TablaEjemplos({
 }
 
 function Admin() {
-  const menuCatalogoRef = useRef(null)
   const [seccionActiva, setSeccionActiva] = useState('dashboard')
   const [registros, setRegistros] = useState(() => Object.fromEntries(
     Object.entries(datosEjemplo).map(([id, datos]) => [
@@ -313,7 +341,6 @@ function Admin() {
   const [formulario, setFormulario] = useState({})
   const [errorFormulario, setErrorFormulario] = useState('')
   const [accionCatalogo, setAccionCatalogo] = useState('')
-  const [mostrarSelectorProducto, setMostrarSelectorProducto] = useState(false)
   const [productoSeleccionadoId, setProductoSeleccionadoId] = useState('')
   const [precioCatalogo, setPrecioCatalogo] = useState(null)
   const [imagenCatalogo, setImagenCatalogo] = useState('')
@@ -325,6 +352,9 @@ function Admin() {
   const seccion = secciones.find((item) => item.id === seccionActiva)
   const datos = datosEjemplo[seccionActiva]
   const campos = camposCrud[seccionActiva] || []
+  const camposFormulario = seccionActiva === 'usuarios' && !registroActivo
+    ? [...campos, campoPasswordUsuario]
+    : campos
   const productos = registros.productos
   const productoSeleccionado = productos.find((producto) => producto.id === productoSeleccionadoId)
 
@@ -354,7 +384,8 @@ function Admin() {
 
   const abrirCrear = () => {
     setRegistroActivo(null)
-    setFormulario(Object.fromEntries(campos.map((campo) => [
+    const camposCrear = seccionActiva === 'usuarios' ? [...campos, campoPasswordUsuario] : campos
+    setFormulario(Object.fromEntries(camposCrear.map((campo) => [
       campo.key,
       seccionActiva === 'usuarios' && campo.key === 'estado' ? 'Activo' : '',
     ])))
@@ -373,18 +404,9 @@ function Admin() {
     const producto = fila || productos[0]
     if (!producto) return
     setAccionCatalogo(accion)
-    setMostrarSelectorProducto(!fila)
     setProductoSeleccionadoId(producto.id)
     setPrecioCatalogo(Number(String(producto.precio).replace(/[^\d]/g, '')) || 0)
     setImagenCatalogo(producto.imagen || '')
-    setErrorCatalogo('')
-  }
-
-  const seleccionarProductoCatalogo = (id) => {
-    const producto = productos.find((item) => item.id === id)
-    setProductoSeleccionadoId(id)
-    setPrecioCatalogo(Number(String(producto?.precio || '').replace(/[^\d]/g, '')) || 0)
-    setImagenCatalogo(producto?.imagen || '')
     setErrorCatalogo('')
   }
 
@@ -435,21 +457,18 @@ function Admin() {
     setAccionCatalogo('')
   }
 
-  const opcionesMenuCatalogo = [
-    { label: 'Actualizar precio de producto', icon: 'pi pi-dollar', command: () => abrirEditorCatalogo('precio') },
-    { label: 'Subir imagen a producto', icon: 'pi pi-image', command: () => abrirEditorCatalogo('imagen') },
-  ]
-
   const guardarRegistro = (event) => {
     event.preventDefault()
-    if (campos.some((campo) => !String(formulario[campo.key] || '').trim())) {
+    if (camposFormulario.some((campo) => !String(formulario[campo.key] || '').trim())) {
       setErrorFormulario('Completa todos los campos para guardar.')
       return
     }
 
+    const datosFormulario = { ...formulario }
+    delete datosFormulario.password
     const cambios = seccionActiva === 'usuarios'
-      ? { ...formulario, activo: formulario.estado.toLocaleLowerCase('es') !== 'inactivo' }
-      : formulario
+      ? { ...datosFormulario, activo: datosFormulario.estado.toLocaleLowerCase('es') !== 'inactivo' }
+      : datosFormulario
 
     if (registroActivo) {
       setRegistros((actuales) => ({
@@ -464,6 +483,7 @@ function Admin() {
         [seccionActiva]: [...actuales[seccionActiva], {
           id: `${seccionActiva}-${Date.now()}`,
           ...cambios,
+          ...(seccionActiva === 'usuarios' ? { ultimoAcceso: 'Sin registro' } : {}),
           activo: seccionActiva === 'usuarios' ? cambios.activo : true,
         }],
       }))
@@ -580,11 +600,6 @@ function Admin() {
     })
   }
 
-  const actualizarFiltro = (valor) => {
-    setFiltroEstado(valor)
-    setPagina(0)
-  }
-
   const reiniciarTabla = () => {
     setBusqueda('')
     setFiltroEstado('todos')
@@ -641,21 +656,94 @@ function Admin() {
           <>
             <div className="admin-metrics">
               {datos.metricas.map((metrica) => (
-                <article key={metrica.titulo}>
-                  <span>{metrica.titulo}</span><strong>{metrica.valor}</strong><small>{metrica.detalle}</small>
+                <article className="admin-metric-card" key={metrica.titulo}>
+                  <div className="admin-metric-heading">
+                    <span>{metrica.titulo}</span>
+                    <i className={metrica.icono} aria-hidden="true" />
+                  </div>
+                  <strong>{metrica.valor}</strong>
+                  <small>{metrica.detalle}</small>
+                  <b className={`admin-metric-indicator ${metrica.estado}`}>{metrica.indicador}</b>
                 </article>
               ))}
             </div>
-            <article className="admin-panel admin-section-panel">
+            <article className="admin-panel admin-dashboard-chart">
               <div className="admin-panel-heading">
-                <div><span>ACTIVIDAD</span><h2>Pedidos recientes</h2></div>
+                <div><span>RENDIMIENTO</span><h2>Ventas por mes</h2></div>
+                <div className="admin-chart-legend">
+                  {segmentosVentas.map((segmento) => (
+                    <span key={segmento.key}>
+                      <i className={`admin-chart-dot ${segmento.key}`} />
+                      {segmento.label}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <TablaEjemplos
-                datos={datos}
-                filas={filasPagina}
-                seccionActiva={seccionActiva}
-              />
+              <div className="admin-chart-scroll">
+                <div className="admin-chart" role="img" aria-label="Gráfico de ventas mensuales por canal, en miles de pesos">
+                  <div className="admin-chart-axis" aria-hidden="true">
+                    <span>$300 mil</span><span>$200 mil</span><span>$100 mil</span><span>$0</span>
+                  </div>
+                  <div className="admin-chart-plot">
+                    {ventasMensuales.map((mes) => {
+                      const total = segmentosVentas.reduce((suma, segmento) => suma + mes[segmento.key], 0)
+                      return (
+                        <div className="admin-chart-column" key={mes.mes} title={`${mes.mes}: $${total}.000`}>
+                          <div className="admin-chart-track">
+                            <div className="admin-chart-bar" style={{ height: `${(total / 320) * 100}%` }}>
+                              {segmentosVentas.map((segmento) => (
+                                <span
+                                  className={`admin-chart-segment ${segmento.key}`}
+                                  key={segmento.key}
+                                  style={{ height: `${(mes[segmento.key] / total) * 100}%` }}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                          <span className="admin-chart-month">{mes.mes}</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              </div>
             </article>
+            <div className="admin-dashboard-bottom">
+              <article className="admin-panel admin-dashboard-orders">
+                <div className="admin-panel-heading">
+                  <div><span>ACTIVIDAD</span><h2>Pedidos recientes</h2></div>
+                  <span className="admin-dashboard-count">18 hoy</span>
+                </div>
+                <TablaEjemplos
+                  datos={datos}
+                  filas={filasPagina}
+                  seccionActiva={seccionActiva}
+                />
+              </article>
+              <article className="admin-panel admin-dashboard-access">
+                <div className="admin-panel-heading">
+                  <div><span>ACTIVIDAD DEL EQUIPO</span><h2>Últimos accesos</h2></div>
+                  <span className="admin-dashboard-count">{registros.usuarios.filter((usuario) => usuario.ultimoAcceso !== 'Sin registro').length} activos</span>
+                </div>
+                <div className="admin-access-list">
+                  {registros.usuarios
+                    .filter((usuario) => usuario.ultimoAcceso !== 'Sin registro')
+                    .slice(0, 5)
+                    .map((usuario) => (
+                      <div className="admin-access-row" key={usuario.id}>
+                        <span className="admin-access-avatar">
+                          {usuario.nombre.split(' ').map((parte) => parte[0]).slice(0, 2).join('')}
+                        </span>
+                        <span className="admin-access-person">
+                          <strong>{usuario.nombre}</strong>
+                          <small>{usuario.rol}</small>
+                        </span>
+                        <time>{usuario.ultimoAcceso}</time>
+                      </div>
+                    ))}
+                </div>
+              </article>
+            </div>
           </>
         ) : (
           <article className="admin-panel admin-section-panel">
@@ -667,32 +755,36 @@ function Admin() {
             </div>
 
             <div className="admin-table-toolbar">
-              <label className="admin-search">
-                <i className="pi pi-search" aria-hidden="true" />
-                <InputText
-                  value={busqueda}
-                  onChange={(event) => { setBusqueda(event.target.value); setPagina(0) }}
-                  placeholder="Buscar"
-                  aria-label={`Buscar en ${seccion.label}`}
-                />
-              </label>
-              <div className="admin-table-tools">
-                {seccionActiva === 'catalogo' && (
-                  <>
-                    <Suspense fallback={null}>
-                      <Menu model={opcionesMenuCatalogo} popup ref={menuCatalogoRef} />
-                    </Suspense>
-                    <Button
-                      type="button"
-                      className="admin-catalog-menu-button"
-                      outlined
-                      icon="pi pi-pencil"
-                      iconPos="right"
-                      label="Editar catálogo"
-                      onClick={(event) => menuCatalogoRef.current.toggle(event)}
+              <div className="admin-table-filters">
+                <label className="admin-filter-field" htmlFor="admin-filter-status">
+                  <span>Estado</span>
+                  <Suspense fallback={<span className="admin-filter-loading">Cargando filtro...</span>}>
+                    <Dropdown
+                      inputId="admin-filter-status"
+                      className="admin-filter-dropdown"
+                      value={filtroEstado}
+                      onChange={(event) => {
+                        setFiltroEstado(event.value)
+                        setPagina(0)
+                      }}
+                      options={opcionesFiltroEstado}
+                      optionLabel="label"
+                      optionValue="value"
+                      aria-label="Filtrar por estado"
                     />
-                  </>
-                )}
+                  </Suspense>
+                </label>
+                <label className="admin-search">
+                  <i className="pi pi-search" aria-hidden="true" />
+                  <InputText
+                    value={busqueda}
+                    onChange={(event) => { setBusqueda(event.target.value); setPagina(0) }}
+                    placeholder="Buscar"
+                    aria-label={`Buscar en ${seccion.label}`}
+                  />
+                </label>
+              </div>
+              <div className="admin-table-tools">
                 {seleccionados.length > 0 && (
                   <>
                     <Button
@@ -711,20 +803,6 @@ function Admin() {
                     />
                   </>
                 )}
-                <div className="admin-filter">
-                  <i className="pi pi-filter" aria-hidden="true" />
-                  <CascadeSelect
-                    className="admin-filter-cascade-select"
-                    value={filtroEstado}
-                    onChange={(event) => actualizarFiltro(event.value)}
-                    options={opcionesFiltroEstado}
-                    optionLabel="label"
-                    optionValue="value"
-                    optionGroupChildren={[]}
-                    aria-label="Filtrar por estado"
-                    panelClassName="admin-filter-cascade-select-panel"
-                  />
-                </div>
                 <Button type="button" text rounded icon="pi pi-refresh" aria-label="Restablecer tabla" onClick={reiniciarTabla} />
                 <span className="admin-pagination-count">
                   {filasFiltradas.length ? pagina * PAGE_SIZE + 1 : 0}-{Math.min((pagina + 1) * PAGE_SIZE, filasFiltradas.length)} de {filasFiltradas.length}
@@ -788,19 +866,40 @@ function Admin() {
         }
       >
         <form id="admin-record-form" className="admin-record-form" onSubmit={guardarRegistro}>
-          {campos.map((campo) => (
+          {camposFormulario.map((campo) => (
             <label key={campo.key} htmlFor={`admin-${campo.key}`}>
               {campo.label}
-              <InputText
-                id={`admin-${campo.key}`}
-                type={campo.type || 'text'}
-                value={formulario[campo.key] || ''}
-                onChange={(event) => {
-                  setFormulario((actual) => ({ ...actual, [campo.key]: event.target.value }))
-                  setErrorFormulario('')
-                }}
-                required
-              />
+              {seccionActiva === 'usuarios' && campo.key === 'rol' ? (
+                <Suspense fallback={<span className="admin-role-loading">Cargando roles...</span>}>
+                  <Dropdown
+                    inputId={`admin-${campo.key}`}
+                    className="admin-role-dropdown"
+                    value={formulario[campo.key] || null}
+                    options={opcionesRolUsuario}
+                    onChange={(event) => {
+                      setFormulario((actual) => ({ ...actual, [campo.key]: event.value }))
+                      setErrorFormulario('')
+                    }}
+                    optionLabel="label"
+                    optionValue="value"
+                    placeholder="Selecciona un rol"
+                    aria-label="Rol del usuario"
+                    aria-required="true"
+                  />
+                </Suspense>
+              ) : (
+                <InputText
+                  id={`admin-${campo.key}`}
+                  type={campo.type || 'text'}
+                  autoComplete={campo.key === 'password' ? 'new-password' : undefined}
+                  value={formulario[campo.key] || ''}
+                  onChange={(event) => {
+                    setFormulario((actual) => ({ ...actual, [campo.key]: event.target.value }))
+                    setErrorFormulario('')
+                  }}
+                  required
+                />
+              )}
             </label>
           ))}
           {errorFormulario && <p className="admin-form-error" role="alert">{errorFormulario}</p>}
@@ -822,16 +921,7 @@ function Admin() {
       }
     >
       <div className="admin-catalog-form">
-        <label htmlFor="catalogo-producto-precio">Producto</label>
-        <Suspense fallback={<small className="admin-upload-note">Cargando opciones de productos...</small>}>
-          <Dropdown
-            inputId="catalogo-producto-precio"
-            value={productoSeleccionadoId}
-            options={productos.map((producto) => ({ label: producto.producto, value: producto.id }))}
-            onChange={(event) => seleccionarProductoCatalogo(event.value)}
-            placeholder="Selecciona un producto"
-          />
-        </Suspense>
+        <p className="admin-selected-product">Producto: <strong>{productoSeleccionado?.producto}</strong></p>
         <label htmlFor="catalogo-precio">Nuevo precio</label>
         <Suspense fallback={<small className="admin-upload-note">Cargando campo de precio...</small>}>
           <InputNumber
@@ -863,22 +953,7 @@ function Admin() {
       }
     >
       <div className="admin-catalog-form">
-        {mostrarSelectorProducto ? (
-          <>
-            <label htmlFor="catalogo-producto-imagen">Producto</label>
-            <Suspense fallback={<small className="admin-upload-note">Cargando opciones de productos...</small>}>
-              <Dropdown
-                inputId="catalogo-producto-imagen"
-                value={productoSeleccionadoId}
-                options={productos.map((producto) => ({ label: producto.producto, value: producto.id }))}
-                onChange={(event) => seleccionarProductoCatalogo(event.value)}
-                placeholder="Selecciona un producto"
-              />
-            </Suspense>
-          </>
-        ) : (
-          <p className="admin-selected-product">Producto: <strong>{productoSeleccionado?.producto}</strong></p>
-        )}
+        <p className="admin-selected-product">Producto: <strong>{productoSeleccionado?.producto}</strong></p>
         <span className="admin-upload-label">Imagen del producto</span>
         <Suspense fallback={<small className="admin-upload-note">Cargando selector de imágenes...</small>}>
           <FileUpload

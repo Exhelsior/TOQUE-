@@ -144,11 +144,21 @@ function Pedidos() {
                     <span>toque</span>
                 </a>
                 <div className="pedidos-topbar-note"><span /> PEDIDO EN MESA</div>
-                <a className="pedidos-cart-link" href="#mi-carrito" aria-label={`Ver carrito, ${cantidadTotal} productos`}>
-                    <span className="pi pi-shopping-bag" aria-hidden="true" />
-                    <span>Mi carrito</span>
-                    <b>{cantidadTotal}</b>
-                </a>
+                <div className="pedidos-topbar-actions">
+                    <Button
+                        className="pedidos-help-button"
+                        type="button"
+                        label="Pedir ayuda"
+                        icon="pi pi-bell"
+                        outlined
+                        aria-label="Pedir ayuda a un mesero"
+                    />
+                    <a className="pedidos-cart-link" href="#mi-carrito" aria-label={`Ver carrito, ${cantidadTotal} productos`}>
+                        <span className="pi pi-shopping-bag" aria-hidden="true" />
+                        <span>Mi carrito</span>
+                        <b>{cantidadTotal}</b>
+                    </a>
+                </div>
             </header>
 
             <div className="pedidos-layout">
