@@ -387,18 +387,21 @@
   color: var(--texto-atenuado);
 }
 
-.admin-filter-cascade-select-panel {
+.p-cascadeselect-panel{
+  border: none;
+  background: transparent;
+}
+
+.admin-filter-cascade-select-panel{
   z-index: 1001;
   width: 170px;
-  min-width: 208px;
-  box-sizing: border-box;
+  min-width: 210px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--acento) 24%, var(--borde));
   border-radius: 10px;
   background: color-mix(in srgb, var(--superficie) 94%, var(--tinta-profunda));
   box-shadow: 0 18px 42px rgb(0 0 0 / 42%), 0 2px 8px rgb(0 0 0 / 22%);
   padding: 5px;
-  backdrop-filter: blur(12px);
 }
 
 .admin-filter-cascade-select-panel .p-cascadeselect-items {
@@ -406,6 +409,8 @@
   flex-direction: column;
   gap: 3px;
   padding: 2px;
+  border: none;
+
 }
 
 .admin-filter-cascade-select-panel .p-cascadeselect-items .p-cascadeselect-item {
@@ -434,7 +439,6 @@
 .admin-filter-cascade-select-panel .p-cascadeselect-items .p-cascadeselect-item.p-highlight {
   background: var(--acento-suave);
   color: var(--acento-texto);
-  box-shadow: inset 3px 0 var(--acento);
 }
 
 .admin-pagination-count {

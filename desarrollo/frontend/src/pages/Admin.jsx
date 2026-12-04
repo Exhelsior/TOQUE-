@@ -3,12 +3,15 @@ import { Button } from 'primereact/button'
 import { CascadeSelect } from 'primereact/cascadeselect';
 import { Dialog } from 'primereact/dialog'
 import { InputText } from 'primereact/inputtext'
+import { useNavigate } from 'react-router-dom'
 import './Admin.css'
 
 const Dropdown = lazy(() => import('primereact/dropdown').then((modulo) => ({ default: modulo.Dropdown })))
 const FileUpload = lazy(() => import('primereact/fileupload').then((modulo) => ({ default: modulo.FileUpload })))
 const InputNumber = lazy(() => import('primereact/inputnumber').then((modulo) => ({ default: modulo.InputNumber })))
 const Menu = lazy(() => import('primereact/menu').then((modulo) => ({ default: modulo.Menu })))
+
+
 
 const secciones = [
   { id: 'dashboard', label: 'Dashboard', icono: 'pi pi-home' },
@@ -589,6 +592,8 @@ function Admin() {
     setSeleccionados([])
   }
 
+  const navigate = useNavigate();
+
   return (
     <main className="admin-page">
       <aside className="admin-sidebar" aria-label="Navegación de administración">
@@ -615,7 +620,7 @@ function Admin() {
         <div className="admin-user">
           <span className="admin-user-avatar" aria-hidden="true">AD</span>
           <div><strong>Administrador</strong><small>Cuenta principal</small></div>
-          <Button type="button" text rounded icon="pi pi-sign-out" aria-label="Cerrar sesión" />
+          <Button type="button" text rounded icon="pi pi-sign-out" aria-label="Cerrar sesión" onClick={() => navigate('/login')}/>
         </div>
       </aside>
 

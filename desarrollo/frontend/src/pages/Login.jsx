@@ -3,15 +3,14 @@ import { Button } from 'primereact/button'
 import { Checkbox } from 'primereact/checkbox'
 import { Password } from 'primereact/password'
 import { InputText } from 'primereact/inputtext'
+import { useNavigate } from 'react-router-dom'
 import './Login.css'
 
 function Login() {
   const [recordarme, setRecordarme] = useState(false)
-  const [aviso, setAviso] = useState('')
-
+  const navigate = useNavigate();
   const handleSubmit = (event) => {
     event.preventDefault()
-    setAviso('El acceso estará disponible cuando se conecte el servicio de autenticación.')
   }
 
   return (
@@ -93,8 +92,8 @@ function Login() {
               </button>
             </div>
 
-            <Button className="login-submit" type="submit" label="Ingresar" />
-            {aviso && <p className="login-notice" role="status">{aviso}</p>}
+            <Button className="login-submit" type="submit" label="Ingresar" onClick={() => {navigate('/admin')}}/>
+            
           </form>
 
           <p className="login-form-footer">
